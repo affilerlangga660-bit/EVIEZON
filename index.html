@@ -110,7 +110,7 @@ document.querySelectorAll('.card-image[data-images]').forEach(box=>{
  if(!canvas||!hero)return;
  const ctx=canvas.getContext('2d');
  const mask=new Image();
- mask.src='assets/brand-banner-transparent.webp';
+ mask.src='brand-banner-transparent.webp';
  let particles=[],w=0,h=0,raf=0,start=0;
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function setup(){
