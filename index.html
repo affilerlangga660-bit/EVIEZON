@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="EVIEZON — Everyday essentials, made to move. Discover the latest collection.">
+<title>EVIEZON — Official Store</title>
+<style>
+:root{--black:#080808;--paper:#f4f3ef;--white:#fff;--muted:#777;--line:#deddd8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#151515;font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.announcement{background:#080808;color:#fff;text-align:center;padding:10px 12px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#f4f3ef;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:2px}.brand img{height:38px;width:42px;object-fit:contain}
+nav{display:flex;gap:32px;font-size:10px;letter-spacing:1.7px;text-transform:uppercase}nav a:hover,.actions a:hover{opacity:.55}.actions{display:flex;gap:20px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.menu{display:none;border:0;background:none;font-size:22px}
+.hero{position:relative;background:#050505;overflow:hidden;min-height:560px;display:grid;place-items:center}.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.hero-caption{z-index:2;pointer-events:none}.hero-caption{position:absolute;left:7%;bottom:8%;color:#fff;text-shadow:0 2px 18px #0008}.hero-caption span{font-size:9px;letter-spacing:3px;text-transform:uppercase}.hero-caption h1{font-size:clamp(35px,6vw,76px);letter-spacing:-3px;line-height:.92;margin:13px 0}.hero-caption p{font-size:12px;letter-spacing:.5px;color:#ddd}
+.strip{display:flex;justify-content:center;gap:clamp(18px,6vw,75px);flex-wrap:wrap;padding:19px 15px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#696969}
+section{padding:82px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:15px}.eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#777}.section-head h2{font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-2px;margin:10px 0 0}.all{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid;padding-bottom:7px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{cursor:pointer;min-width:0}.card-image{background:#fff;overflow:hidden;position:relative;aspect-ratio:4/5}.card-image img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .22s,transform .45s;user-select:none;-webkit-user-drag:none}.card-image{touch-action:pan-y;cursor:grab}.card-image:active{cursor:grabbing}.slide-btn,.slide-dots{display:none!important}.card:hover .card-image img{transform:scale(1.035)}.tag{position:absolute;left:12px;top:12px;background:#111;color:#fff;padding:7px 9px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase}.card-info{display:flex;justify-content:space-between;gap:10px;padding:15px 2px 5px}.card-name{font-size:11px;letter-spacing:1px;text-transform:uppercase}.card-category{font-size:9px;color:#777;margin-top:7px}.price{font-size:11px;white-space:nowrap}.card-hint{font-size:9px;color:#777;padding:0 2px}
+.story{background:#0b0b0b;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.story h2{font-size:clamp(40px,5.5vw,74px);line-height:.98;letter-spacing:-3px;margin:15px 0}.story p{font-size:13px;line-height:2;color:#c4c4c4;max-width:460px}.story .eyebrow{color:#aaa}
+.callout{text-align:center;padding:75px 20px;background:#e8e7e2}.callout h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-2px;margin:12px 0}.callout p{font-size:11px;color:#777;line-height:1.8}
+footer{background:#080808;color:#fff;padding:45px 7% 22px}.foot-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;padding-bottom:40px}.foot-logo{width:175px;max-width:50vw}.foot-links{display:flex;gap:45px}.foot-links div{display:grid;gap:12px;align-content:start}.foot-links b{font-size:8px;letter-spacing:2px;color:#888;margin-bottom:5px}.foot-links a{font-size:10px}.copyright{border-top:1px solid #ffffff25;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#999;font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.wa{position:fixed;right:20px;bottom:20px;z-index:15;background:#111;color:#fff;border:1px solid #555;border-radius:30px;padding:14px 18px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;box-shadow:0 4px 20px #0003}
+@media(max-width:760px){.hero{min-height:430px}.slide-btn,.slide-dots{display:none!important}header{height:62px;padding:0 5%}.menu{display:block}.brand{font-size:16px}.brand img{height:32px;width:42px}nav{display:none;position:absolute;top:62px;left:0;right:0;background:#f4f3ef;padding:22px 6%;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}.actions{gap:12px;font-size:9px}.hero img{max-height:none}.hero-caption{bottom:5%;left:6%}.hero-caption h1{font-size:40px}.hero-caption p{font-size:10px}.strip{gap:14px;font-size:8px}.strip span:last-child{display:none}section{padding:62px 5%}.products{grid-template-columns:1fr 1fr;gap:20px 11px}.card-info{display:block}.price{display:block;margin-top:9px}.story{grid-template-columns:1fr;gap:12px;padding-top:65px;padding-bottom:65px}.foot-links{gap:25px}.wa{right:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<div class="announcement">EVIEZON OFFICIAL STORE · NEW COLLECTION</div>
+<header>
+<button class="menu" aria-label="Buka menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<a class="brand" href="#" aria-label="EVIEZON"><img src="assets/logo eviezon.webp" alt="EVIEZON logo"></a>
+<nav><a href="#collection">Collection</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+<div class="actions"><a href="#collection">Shop</a><a href="#contact">Help</a></div>
+</header>
+<main>
+<div class="hero" id="heroBanner">
+<canvas id="sandLogo" aria-label="Animasi logo EVIEZON terbentuk dari partikel pasir"></canvas>
+<div class="hero-caption"><span>Official collection / 2026</span><h1>MADE TO<br>MOVE.</h1><p>Everyday essentials. Designed with purpose.</p></div>
+</div>
+<div class="strip"><span>Clean design</span><span>Everyday function</span><span>Signature identity</span><span>EVIEZON essentials</span></div>
+<section id="collection">
+<div class="section-head"><div><div class="eyebrow">Discover the collection</div><h2>Featured products</h2></div><a class="all" href="#collection">Explore all ↗</a></div>
+<div class="products" id="productGrid"></div>
+</section>
+<section class="story" id="story"><div><div class="eyebrow">The EVIEZON point of view</div><h2>Less noise.<br>More purpose.</h2></div><p>EVIEZON menghadirkan essential wear dan accessories dengan karakter visual yang kuat, desain minimal, serta detail yang fungsional. Dibuat untuk menemani aktivitas sehari-hari dengan identitas yang tetap menonjol.</p></section>
+<section class="callout" id="contact"><div class="eyebrow">Stay connected</div><h2>Find your everyday essential.</h2><p>Hubungi tim EVIEZON untuk informasi produk, ukuran, stok, dan pemesanan.</p><a class="all" id="contactLink" href="#">Contact EVIEZON ↗</a></section>
+</main>
+<footer><div class="foot-top"><img class="foot-logo" src="assets/brand-banner-transparent.webp" alt="EVIEZON"><div class="foot-links"><div><b>EXPLORE</b><a href="#collection">Collection</a><a href="#story">Our story</a></div><div><b>CONNECT</b><a id="instagramLink" href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram</a><a id="footerContact" href="#">WhatsApp</a></div></div></div><div class="copyright"><span>© 2026 EVIEZON. All rights reserved.</span><span>Designed for everyday movement.</span></div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp ↗</a>
+<script>
+// EDIT DATA DI SINI: harga, detail, ukuran, bahan, stok, dan nomor WhatsApp.
+const STORE_WHATSAPP = "6289673710255"; // Ganti dengan nomor WhatsApp toko, format 62...
+const CURRENCY = "IDR";
+const PRODUCTS = [
+ {id:"tee",name:"Signature Oversized Tee",category:"Apparel / T-shirt",price:199000,images:["assets/baju_bagian_depan.jpeg","assets/tee-back.webp","assets/lebel angsana.jpeg","assets/bahan.jpeg"],description:"Kaos oversized dengan tampilan minimal di bagian depan dan signature graphic EVIEZON berukuran besar di bagian belakang. Cocok untuk gaya kasual sehari-hari.",specs:[["Warna","Black"],["Fit","Oversized"],["Detail logo","Logo kecil depan, graphic besar belakang"],["Bahan","Belum ditentukan — konfirmasi sebelum produksi"],["Ukuran","S / M / L / XL (sesuaikan stok)"],["Perawatan","Cuci terpisah, balik pakaian saat mencuci"]]},
+ {id:"hoodie",name:"Signature Hoodie",category:"Apparel / Hoodie",price:399000,images:["assets/hoodie-front.webp","assets/hoodie-back.webp"],description:"assets/Hoodie hitam dengan siluet relaxed, kantong depan, logo kecil di dada, serta graphic EVIEZON di bagian belakang.",specs:[["Warna","Black"],["Fit","Relaxed / Oversized"],["Detail","Hood, front kangaroo pocket, rib cuff"],["Detail logo","Logo kecil depan, graphic besar belakang"],["Bahan","Belum ditentukan — konfirmasi sebelum produksi"],["Ukuran","S / M / L / XL (sesuaikan stok)"]]},
+ {id:"backpack",name:"EVIEZON Utility Backpack",category:"Accessories / Bag",price:299000,images:["assets/tas.jpeg","assets/belakang_tas.jpeg","assets/tas-bagian-samping.jpeg","assets/detail-logo.jpeg","assets/zipper.jpeg"],description:"Tas ransel hitam untuk kebutuhan harian dengan logo EVIEZON di bagian depan, kompartemen utama ber-zipper, dan saku depan.",specs:[["Warna","Black"],["Model","Everyday backpack"],["Kompartemen","Kompartemen utama dan saku depan ber-zipper"],["Detail","Logo depan dan zipper pull"],["Bahan","Belum ditentukan — konfirmasi sebelum produksi"],["Dimensi","Belum tersedia — tambahkan ukuran produk aktual"]]},
+ {id:"cap",name:"EVIEZON Utility Backpack",category:"Accessories / cap",price:99000,images:["assets/topi_eviezon.jpeg"],description:"adir dengan tampilan baru dan karakter yang berbeda. Detail sederhana, desain berkelas, dan identitas yang kuat. Topi terbaru dari EVIEZON segera hadir.Stay tuned. Something new is coming.",specs:[["Warna","Black"],["Model","CAP"]]}
+
+];
+
+const money = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:CURRENCY,maximumFractionDigits:0}).format(n);
+document.getElementById("productGrid").innerHTML = PRODUCTS.map(p=>`
+ <article class="card" tabindex="0" role="link" aria-label="Lihat detail ${p.name}" onclick="if(!event.target.closest('.card-image'))location.href='product.html?id=${p.id}'" onkeydown="if(event.key==='Enter')location.href='product.html?id=${p.id}'">
+  <div class="card-image" data-images='${JSON.stringify(p.images)}' aria-label="Galeri ${p.name}"><span class="tag">EVIEZON / 2026</span><img class="card-slide" src="${p.images[0]}" alt="${p.name}"></div>
+  <div class="card-info"><div><div class="card-name">${p.name}</div><div class="card-category">${p.category}</div></div><div class="price">${money(p.price)}</div></div>
+  <div class="card-hint">View product details ↗</div>
+ </article>`).join("");
+const wa = `https://wa.me/${STORE_WHATSAPP}`;
+document.getElementById("waFloat").href=wa;
+document.getElementById("contactLink").href=wa;
+document.getElementById("footerContact").href=wa;
+
+// GALERI PRODUK: tanpa tombol/indikator; otomatis saat hover, tap, dan swipe.
+document.querySelectorAll('.card-image[data-images]').forEach(box=>{
+ const imgs=JSON.parse(box.dataset.images||'[]');
+ if(imgs.length<2)return;
+ const img=box.querySelector('.card-slide');
+ let index=0,timer=null,stopTimer=null,startX=0,startY=0;
+ const show=n=>{
+   index=(n+imgs.length)%imgs.length;
+   img.style.opacity='.35';
+   const next=imgs[index];
+   const preload=new Image();
+   preload.onload=()=>{img.src=next;img.style.opacity='1';};
+   preload.onerror=()=>{img.src=next;img.style.opacity='1';};
+   preload.src=next;
+ };
+ const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+ const play=()=>{if(!timer)timer=setInterval(()=>show(index+1),1250);};
+ const keepPlaying=ms=>{if(stopTimer)clearTimeout(stopTimer);play();stopTimer=setTimeout(stop,ms);};
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){show(index+1);play();}});
+ box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop();});
+ box.addEventListener('touchstart',e=>{
+   startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;
+   show(index+1);keepPlaying(3200);
+ },{passive:true});
+ box.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-startX;
+   const dy=e.changedTouches[0].clientY-startY;
+   if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(index+(dx<0?1:-1));keepPlaying(3200);}
+ },{passive:true});
+});
+
+// ANIMASI LOGO PASIR: partikel menyebar, lalu berkumpul membentuk logo utuh.
+(()=>{
+ const canvas=document.getElementById('sandLogo');
+ const hero=document.getElementById('heroBanner');
+ if(!canvas||!hero)return;
+ const ctx=canvas.getContext('2d');
+ const mask=new Image();
+ mask.src='assets/brand-banner-transparent.webp';
+ let particles=[],w=0,h=0,raf=0,start=0;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function setup(){
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   w=hero.clientWidth;h=hero.clientHeight;
+   if(!w||!h)return;
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const off=document.createElement('canvas'),ow=650,oh=584;
+   off.width=ow;off.height=oh;
+   const oc=off.getContext('2d',{willReadFrequently:true});
+   oc.clearRect(0,0,ow,oh);oc.drawImage(mask,0,0,ow,oh);
+   const data=oc.getImageData(0,0,ow,oh).data;
+   const scale=Math.min(w*.72/ow,h*.68/oh);
+   const ox=(w-ow*scale)/2,oy=(h-oh*scale)/2-12;
+   particles=[];
+   for(let y=0;y<oh;y+=3)for(let x=0;x<ow;x+=3){
+     const a=data[(y*ow+x)*4+3];
+     if(a>100){
+       const tx=ox+x*scale,ty=oy+y*scale;
+       const angle=Math.random()*Math.PI*2,dist=Math.max(w,h)*(.35+Math.random()*.45);
+       particles.push({tx,ty,sx:tx+Math.cos(angle)*dist,sy:ty+Math.sin(angle)*dist,
+         phase:Math.random()*Math.PI*2,size:.7+Math.random()*1.25,alpha:a/255});
+     }
+   }
+ }
+ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+ function draw(now){
+   ctx.clearRect(0,0,w,h);
+   const cycle=((now-start)%7600)/7600;
+   // 0-.18: logo visible; .18-.55: disperses; .55-.86: reforms; rest holds.
+   let gather;
+   if(cycle<.18)gather=1;
+   else if(cycle<.55)gather=1-ease((cycle-.18)/.37);
+   else if(cycle<.86)gather=ease((cycle-.55)/.31);
+   else gather=1;
+   for(const p of particles){
+     const x=p.sx+(p.tx-p.sx)*gather+Math.sin(now*.0007+p.phase)*(1-gather)*3;
+     const y=p.sy+(p.ty-p.sy)*gather+Math.cos(now*.0006+p.phase)*(1-gather)*3;
+     const twinkle=.72+.28*Math.sin(now*.003+p.phase);
+     ctx.fillStyle=`rgba(255,255,255,${p.alpha*twinkle})`;
+     ctx.fillRect(x,y,p.size,p.size);
+   }
+   raf=requestAnimationFrame(draw);
+ }
+ function startAnimation(){
+   if(!mask.complete||!mask.naturalWidth)return;
+   setup();start=performance.now();
+   if(reduceMotion){ctx.clearRect(0,0,w,h);ctx.drawImage(mask,(w-w*.72)/2,(h-h*.68)/2,w*.72,h*.68);return;}
+   cancelAnimationFrame(raf);draw(start);
+ }
+ mask.onload=startAnimation;
+ mask.onerror=()=>{console.warn('EVIEZON logo animation asset could not be loaded.');};
+ if(mask.complete&&mask.naturalWidth)startAnimation();
+ let resizeTimer;
+ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(startAnimation,120)});
+})();
+</script>
+</body></html>
