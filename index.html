@@ -63,7 +63,7 @@ const PRODUCTS = [
 const money = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:CURRENCY,maximumFractionDigits:0}).format(n);
 document.getElementById("productGrid").innerHTML = PRODUCTS.map(p=>`
  <article class="card" tabindex="0" role="link" aria-label="Lihat detail ${p.name}" onclick="if(!event.target.closest('.card-image'))location.href='product.html?id=${p.id}'" onkeydown="if(event.key==='Enter')location.href='product.html?id=${p.id}'">
-  <div class="card-image" data-images='${JSON.stringify(p.images)}' aria-label="Galeri ${p.name}"><span class="tag"></span><img class="card-slide" src="${p.images[0]}" alt="${p.name}"></div>
+  <div class="card-image" data-images='${JSON.stringify(p.images)}' aria-label="Galeri ${p.name}"><img class="card-slide" src="${p.images[0]}" alt="${p.name}"></div>
   <div class="card-info"><div><div class="card-name">${p.name}</div><div class="card-category">${p.category}</div></div><div class="price">${money(p.price)}</div></div>
   <div class="card-hint">View product details ↗</div>
  </article>`).join("");
